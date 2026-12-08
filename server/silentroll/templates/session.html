@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block head %}{% if live %}<meta http-equiv="refresh" content="10">{% endif %}{% endblock %}
+{% block title %} · {{ s.course }}{% endblock %}
+{% block body %}
+<p><a href="/">← All classes</a></p>
+<h1>{{ s.course }} {% if live %}<span class="chip live">Live</span>{% endif %}</h1>
+<p class="muted">{{ s.room }} · {{ s.start | when }} · {{ s.duration // 60 }} min ·
+  {{ elapsed }} of {{ s.n_slots }} checks done
+  · <a href="/sessions/{{ s.id }}/export.csv">Export CSV</a></p>
+
+<div class="stats">
+  <div class="card stat"><span class="chip present">Present</span><b>{{ counts.present }}</b></div>
+  <div class="card stat"><span class="chip uncertain">Needs check</span><b>{{ counts.uncertain }}</b></div>
+  <div class="card stat"><span class="chip absent">Absent</span><b>{{ counts.absent }}</b></div>
+  <div class="card stat"><span class="chip pending">No data yet</span><b>{{ counts.pending }}</b></div>
+</div>
+
+<div class="card">
+<table>
+  <tr><th>Student</th><th>Status</th><th>Checks
+      <span class="muted" style="text-transform:none;font-weight:400">
+      ({% for t in slots %}{{ t | clock }}{% if not loop.last %}, {% endif %}{% endfor %})</span></th>
+      <th>Ultrasound check</th><th></th></tr>
+  {% for st, r, t2 in rows %}
+  <tr>
+    <td><b>{{ st.name }}</b><br><span class="muted">{{ st.id }}{% if not st.device_id %} · no phone linked{% endif %}</span></td>
+    <td><span class="chip {{ r.status }}">{{ {"present":"Present","absent":"Absent","uncertain":"Needs check","pending":"No data"}[r.status] }}</span>
+        <br><span class="muted">{{ r.reason }}</span></td>
+    <td><div class="slots">
+      {% for c in r.slots %}
+        {% if loop.index0 >= elapsed %}<span class="slot future" title="not yet">·</span>
+        {% elif not c.heard %}<span class="slot miss" title="not heard">✕</span>
+        {% elif c.weak %}<span class="slot weak" title="weak signal {{ c.rssi|round(0)|int }} dBm">!</span>
+        {% else %}<span class="slot good" title="{{ c.rssi|round(0)|int }} dBm">✓</span>{% endif %}
+      {% endfor %}
+    </div></td>
+    <td>
+      {% if t2 and t2.ok %}<span class="chip present">Verified</span>
+      {% elif t2 %}<span class="chip uncertain">Asked ({{ t2.reason }})</span>
+        <br><span class="muted">{% if t2.delivered_at %}phone notified {{ t2.delivered_at | clock }}{% else %}waiting for the phone's next check{% endif %}</span>
+      {% else %}<span class="muted">–</span>{% endif %}
+    </td>
+    <td style="white-space:nowrap">
+      {% if live and not (t2 and t2.ok) %}
+      <form class="inline" method="post" action="/sessions/{{ s.id }}/verify">
+        <input type="hidden" name="student_id" value="{{ st.id }}"><button>Ask to verify</button></form>
+      {% endif %}
+      <form class="inline" method="post" action="/sessions/{{ s.id }}/override">
+        <input type="hidden" name="student_id" value="{{ st.id }}">
+        {% if r.reason == "teacher override" %}<button name="status" value="clear">Undo override</button>
+        {% else %}<button name="status" value="present">Mark present</button>
+        <button name="status" value="absent">Mark absent</button>{% endif %}
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5" class="muted">No students enrolled in this course.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

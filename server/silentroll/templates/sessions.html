@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Classes</h1>
+<p class="muted">Last two weeks and upcoming.</p>
+<div class="card">
+<table>
+  <tr><th>When</th><th>Course</th><th>Room</th><th>Length</th><th></th></tr>
+  {% for s in sessions %}
+  <tr>
+    <td>{{ s.start | when }}</td>
+    <td><a href="/sessions/{{ s.id }}">{{ s.course }}</a></td>
+    <td>{{ s.room }}</td>
+    <td>{{ s.duration // 60 }} min</td>
+    <td>
+      {% if s.start <= now <= s.start + s.duration %}<span class="chip live">Live</span>
+      {% elif s.start > now %}<span class="chip pending">Upcoming</span>{% endif %}
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5" class="muted">No classes yet. Create one with the admin API (see README).</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}
