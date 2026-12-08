@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SilentRoll</string>
+    <string name="channel_name">Attendance checks</string>
+    <string name="channel_desc">Rare one-tap requests to confirm you are in class</string>
+    <string name="verify_title">Confirm attendance</string>
+    <string name="verify_text">Tap once. Takes about 15 seconds; keep the phone in the room.</string>
+
+    <string name="status_signup">Link this phone</string>
+    <string name="status_signup_detail">Enter the student ID and one-time code your college gave you. You only do this once.</string>
+    <string name="status_ok">You\'re all set, %1$s</string>
+    <string name="status_ok_detail">Attendance is taken automatically in the background. You can close the app.\n\nLast classroom signal: %1$s</string>
+    <string name="status_action">One more step</string>
+    <string name="problem_perms">• Allow the permissions SilentRoll needs</string>
+    <string name="problem_bt">• Turn Bluetooth on</string>
+    <string name="problem_location">• Turn Location on (Android needs it for Bluetooth scanning)</string>
+    <string name="never">not yet</string>
+    <string name="fix">Fix it</string>
+    <string name="verify_now">Confirm attendance now</string>
+
+    <string name="server">Server address</string>
+    <string name="student_id">Student ID</string>
+    <string name="enroll_code">One-time code</string>
+    <string name="link">Link this phone</string>
+    <string name="fill_all">Fill in all three fields</string>
+    <string name="register_failed">Could not link: %1$s</string>
+
+    <string name="perm_title">What SilentRoll needs</string>
+    <string name="perm_explain">• Nearby devices and location: to notice the classroom\'s Bluetooth beacon. SilentRoll never records or uploads your location.\n\n• Notifications: for the occasional one-tap check.\n\n• Microphone: used only during that one-tap check, for 15 seconds, to hear an inaudible classroom tone. Audio is processed on the phone and never uploaded.</string>
+    <string name="bg_title">Allow all the time</string>
+    <string name="bg_explain">So you never need to open the app in class, choose \"Allow all the time\" on the next screen. SilentRoll only reacts to classroom beacons and does not track where you are.</string>
+    <string name="cont">Continue</string>
+
+    <string name="verifying">Starting check…</string>
+    <string name="verifying_detail">Asking the classroom unit to play its tone.</string>
+    <string name="listening">Listening…</string>
+    <string name="listening_detail">Keep the phone in the room. You won\'t hear anything.</string>
+    <string name="verified">Attendance confirmed</string>
+    <string name="verified_detail">You\'re marked present. You can put the phone away.</string>
+    <string name="not_heard">Couldn\'t hear the classroom</string>
+    <string name="not_heard_detail">Take the phone out of your bag or pocket and try again, or tell your teacher.</string>
+    <string name="failed">Check failed</string>
+    <string name="no_network">No internet connection.</string>
+    <string name="mic_needed">Microphone needed</string>
+    <string name="mic_needed_detail">The check needs the microphone for 15 seconds. Allow it in Settings, or ask your teacher to mark you.</string>
+    <string name="cancel">Cancel</string>
+    <string name="close">Close</string>
+</resources>
